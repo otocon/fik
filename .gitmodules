@@ -1,0 +1,3 @@
+[submodule ".ai-dev-config"]
+	path = .ai-dev-config
+	url = git@github.com:otocon/ai-dev-config.git

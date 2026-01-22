@@ -1,0 +1,187 @@
+# Yazi default keybindings
+# Based on yazi default configuration
+
+[mgr]
+keymap = [
+    { on = "q", run = "quit", desc = "Quit yazi" },
+    { on = "Q", run = "quit --no-cwd-file", desc = "Quit without writing cwd-file" },
+    { on = "<Esc>", run = "escape", desc = "Cancel/escape" },
+    { on = "<C-q>", run = "close", desc = "Close current tab" },
+    { on = "<C-z>", run = "suspend", desc = "Suspend yazi" },
+
+    # Navigation
+    { on = "k", run = "arrow -1", desc = "Move cursor up" },
+    { on = "j", run = "arrow 1", desc = "Move cursor down" },
+    { on = "<Up>", run = "arrow -1", desc = "Move cursor up" },
+    { on = "<Down>", run = "arrow 1", desc = "Move cursor down" },
+    { on = "K", run = "arrow -5", desc = "Move cursor up 5 lines" },
+    { on = "J", run = "arrow 5", desc = "Move cursor down 5 lines" },
+    { on = "<C-u>", run = "arrow -50%", desc = "Move cursor up half page" },
+    { on = "<C-d>", run = "arrow 50%", desc = "Move cursor down half page" },
+    { on = "<C-b>", run = "arrow -100%", desc = "Move cursor up full page" },
+    { on = "<C-f>", run = "arrow 100%", desc = "Move cursor down full page" },
+    { on = ["g", "g"], run = "arrow -99999999", desc = "Move cursor to top" },
+    { on = "G", run = "arrow 99999999", desc = "Move cursor to bottom" },
+
+    # Directory navigation
+    { on = "h", run = "leave", desc = "Go to parent directory" },
+    { on = "l", run = "enter", desc = "Enter directory" },
+    { on = "<Left>", run = "leave", desc = "Go to parent directory" },
+    { on = "<Right>", run = "enter", desc = "Enter directory" },
+    { on = "<Enter>", run = "open", desc = "Open file/directory" },
+    { on = "<C-Enter>", run = "open --interactive", desc = "Open interactively" },
+    { on = "o", run = "open", desc = "Open file" },
+    { on = "O", run = "open --interactive", desc = "Open interactively" },
+    { on = "<Backspace>", run = "back", desc = "Go back" },
+    { on = "~", run = "cd ~", desc = "Go to home directory" },
+
+    # Selection
+    { on = "<Space>", run = ["toggle", "arrow 1"], desc = "Toggle selection and move down" },
+    { on = "v", run = "toggle_all", desc = "Toggle all selection" },
+    { on = "V", run = "toggle_all --state=true", desc = "Select all" },
+    { on = "<C-a>", run = "toggle_all --state=true", desc = "Select all" },
+    { on = "<C-r>", run = "toggle_all --state=none", desc = "Deselect all" },
+
+    # File operations
+    { on = "y", run = "yank", desc = "Yank (copy) selected files" },
+    { on = "x", run = "yank --cut", desc = "Cut selected files" },
+    { on = "p", run = "paste", desc = "Paste files" },
+    { on = "P", run = "paste --force", desc = "Paste files (overwrite)" },
+    { on = "-", run = "link", desc = "Symlink absolute" },
+    { on = "_", run = "link --relative", desc = "Symlink relative" },
+    { on = "d", run = "trash", desc = "Move to trash" },
+    { on = "D", run = "delete", desc = "Delete permanently" },
+    { on = "a", run = "create", desc = "Create file/directory" },
+    { on = "r", run = "rename --cursor=before_ext", desc = "Rename" },
+    { on = ";", run = "shell", desc = "Run shell command" },
+    { on = ":", run = "shell --block", desc = "Run shell command (blocking)" },
+    { on = ".", run = "hidden toggle", desc = "Toggle hidden files" },
+
+    # Search
+    { on = "/", run = "search fd", desc = "Search files" },
+    { on = "?", run = "search rg", desc = "Search in files" },
+    { on = "n", run = "search_next", desc = "Next search result" },
+    { on = "N", run = "search_prev", desc = "Previous search result" },
+
+    # Filter
+    { on = "f", run = "filter --smart", desc = "Filter files" },
+
+    # Find
+    { on = ["f", "f"], run = "find --smart", desc = "Find next file" },
+    { on = ["f", "F"], run = "find --smart --previous", desc = "Find previous file" },
+
+    # Sort
+    { on = ["s", "m"], run = "sort modified --reverse", desc = "Sort by modified time" },
+    { on = ["s", "M"], run = "sort modified", desc = "Sort by modified time (asc)" },
+    { on = ["s", "c"], run = "sort created --reverse", desc = "Sort by created time" },
+    { on = ["s", "C"], run = "sort created", desc = "Sort by created time (asc)" },
+    { on = ["s", "e"], run = "sort extension", desc = "Sort by extension" },
+    { on = ["s", "E"], run = "sort extension --reverse", desc = "Sort by extension (desc)" },
+    { on = ["s", "a"], run = "sort alphabetical", desc = "Sort alphabetically" },
+    { on = ["s", "A"], run = "sort alphabetical --reverse", desc = "Sort alphabetically (desc)" },
+    { on = ["s", "n"], run = "sort natural", desc = "Sort naturally" },
+    { on = ["s", "N"], run = "sort natural --reverse", desc = "Sort naturally (desc)" },
+    { on = ["s", "s"], run = "sort size --reverse", desc = "Sort by size" },
+    { on = ["s", "S"], run = "sort size", desc = "Sort by size (asc)" },
+
+    # Linemode
+    { on = ["m", "s"], run = "linemode size", desc = "Show file sizes" },
+    { on = ["m", "p"], run = "linemode permissions", desc = "Show permissions" },
+    { on = ["m", "m"], run = "linemode mtime", desc = "Show modified time" },
+    { on = ["m", "n"], run = "linemode none", desc = "No linemode" },
+
+    # Copy
+    { on = ["c", "c"], run = "copy path", desc = "Copy file path" },
+    { on = ["c", "d"], run = "copy dirname", desc = "Copy directory name" },
+    { on = ["c", "f"], run = "copy filename", desc = "Copy filename" },
+    { on = ["c", "n"], run = "copy name_without_ext", desc = "Copy name without extension" },
+
+    # Goto
+    { on = ["g", "h"], run = "cd ~", desc = "Go to home" },
+    { on = ["g", "c"], run = "cd ~/.config", desc = "Go to config" },
+    { on = ["g", "d"], run = "cd ~/Downloads", desc = "Go to downloads" },
+    { on = ["g", "t"], run = "cd /tmp", desc = "Go to tmp" },
+    { on = ["g", "/"], run = "cd /", desc = "Go to root" },
+
+    # Tabs
+    { on = "t", run = "tab_create --current", desc = "Create new tab" },
+    { on = "1", run = "tab_switch 0", desc = "Switch to tab 1" },
+    { on = "2", run = "tab_switch 1", desc = "Switch to tab 2" },
+    { on = "3", run = "tab_switch 2", desc = "Switch to tab 3" },
+    { on = "4", run = "tab_switch 3", desc = "Switch to tab 4" },
+    { on = "[", run = "tab_switch -1 --relative", desc = "Previous tab" },
+    { on = "]", run = "tab_switch 1 --relative", desc = "Next tab" },
+    { on = "{", run = "tab_swap -1", desc = "Swap with previous tab" },
+    { on = "}", run = "tab_swap 1", desc = "Swap with next tab" },
+
+    # Tasks
+    { on = "w", run = "tasks_show", desc = "Show tasks" },
+
+    # Help
+    { on = "F1", run = "help", desc = "Show help" },
+    { on = ["g", "?"], run = "help", desc = "Show help" },
+]
+
+[tasks]
+keymap = [
+    { on = "<Esc>", run = "close", desc = "Close tasks" },
+    { on = "q", run = "close", desc = "Close tasks" },
+    { on = "w", run = "close", desc = "Close tasks" },
+    { on = "k", run = "arrow -1", desc = "Move up" },
+    { on = "j", run = "arrow 1", desc = "Move down" },
+    { on = "<Up>", run = "arrow -1", desc = "Move up" },
+    { on = "<Down>", run = "arrow 1", desc = "Move down" },
+    { on = "<Enter>", run = "inspect", desc = "Inspect task" },
+    { on = "x", run = "cancel", desc = "Cancel task" },
+]
+
+[input]
+keymap = [
+    { on = "<Esc>", run = "close", desc = "Cancel input" },
+    { on = "<Enter>", run = "close --submit", desc = "Submit input" },
+    { on = "<C-q>", run = "close", desc = "Cancel input" },
+
+    # Movement
+    { on = "<Left>", run = "move -1", desc = "Move cursor left" },
+    { on = "<Right>", run = "move 1", desc = "Move cursor right" },
+    { on = "<C-a>", run = "move -999", desc = "Move to start" },
+    { on = "<C-e>", run = "move 999", desc = "Move to end" },
+    { on = "<Home>", run = "move -999", desc = "Move to start" },
+    { on = "<End>", run = "move 999", desc = "Move to end" },
+    { on = "<C-b>", run = "move -1", desc = "Move cursor left" },
+    { on = "<C-f>", run = "move 1", desc = "Move cursor right" },
+
+    # Deletion
+    { on = "<Backspace>", run = "backspace", desc = "Delete char before cursor" },
+    { on = "<Delete>", run = "delete", desc = "Delete char at cursor" },
+    { on = "<C-h>", run = "backspace", desc = "Delete char before cursor" },
+    { on = "<C-d>", run = "delete", desc = "Delete char at cursor" },
+    { on = "<C-u>", run = "kill bol", desc = "Delete to start of line" },
+    { on = "<C-k>", run = "kill eol", desc = "Delete to end of line" },
+    { on = "<C-w>", run = "kill backward", desc = "Delete word before cursor" },
+
+    # Editing
+    { on = "<C-p>", run = "undo", desc = "Undo" },
+    { on = "<C-n>", run = "redo", desc = "Redo" },
+]
+
+[confirm]
+keymap = [
+    { on = "<Esc>", run = "close", desc = "Cancel" },
+    { on = "n", run = "close", desc = "Cancel" },
+    { on = "y", run = "close --submit", desc = "Confirm" },
+    { on = "<Enter>", run = "close --submit", desc = "Confirm" },
+]
+
+[help]
+keymap = [
+    { on = "<Esc>", run = "close", desc = "Close help" },
+    { on = "q", run = "close", desc = "Close help" },
+    { on = "k", run = "arrow -1", desc = "Move up" },
+    { on = "j", run = "arrow 1", desc = "Move down" },
+    { on = "<Up>", run = "arrow -1", desc = "Move up" },
+    { on = "<Down>", run = "arrow 1", desc = "Move down" },
+    { on = "K", run = "arrow -5", desc = "Move up 5 lines" },
+    { on = "J", run = "arrow 5", desc = "Move down 5 lines" },
+    { on = "/", run = "filter", desc = "Filter keybindings" },
+]
